@@ -24,6 +24,30 @@
           "value": "在大于三的质数次数，双边生成函数只有两项对系数有非零贡献。该公式给出了这些系数的直接求值。"
         }
       },
+      "review": {
+        "boundary_cases": "j=0 contributes 1, labels j=−k use k≥1, and p=3 is excluded by a strict bound.",
+        "correspondence": {
+          "conclusion": "a(p)=p·3^(p−1)+9^p as an equality in ℂ.",
+          "correspondence": "Frozen README.md gives the original statement and its formal interpretation. Target.lean implements the two finite sums and the exact universally quantified equality.",
+          "definitions": "The English and Chinese production statements agree on c=3, natural m, complex coefficients, both halves of the bilateral sum and the finite coefficient cutoffs.",
+          "hypotheses": "A natural index p is prime and strictly exceeds 3.",
+          "reviewer": "site-review-XySwr23CnE7EhQr04MagrOIX3cNquWFpP23GgbsDCLg",
+          "scope": "This is the second A363559 conjecture. Its companion uses degrees 2^n with n>0. A363558, A363561 and A363569 use different generating-function parameters.",
+          "source_statement": "A363559 revision 17, NAME, OFFSET and final FORMULA line. Revision 2 records the original addition."
+        },
+        "dependencies": "The coefficient definition uses algebraic operations in complex formal power series. The source's two-divisor proof uses primality and oddness of p>3.",
+        "domains": "ℤ summand indices, ℕ coefficient degrees and exponents, ℂ[[x]] summands, and ℂ coefficients.",
+        "evidence": {
+          "audit_sha256": "844bb15c952928dc161c4f0085984d0af86c94e20c971529102612882be2552c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8d77eb6b910d7ba6b980f6796bbb2c773c6b8513aaf41a00af5b4fd111a693f"
+        },
+        "nonvacuity": "p=5 satisfies both hypotheses and the published coefficient is 59454.",
+        "preparer": "site-publication-29a612f6494fb10b845a95092b4df98cbf754adb",
+        "reviewer": "site-review-XySwr23CnE7EhQr04MagrOIX3cNquWFpP23GgbsDCLg",
+        "source_sha256": "391deb269db4843dae1f7b0bb1e6c1bbc64afd019987bac43b03b3e3747be7fd",
+        "target_digest": "93c05776d2334e9472e125de43bb8c61d436f50294e34acaf4b40b2a4b3beceb"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "29a612f6494fb10b845a95092b4df98cbf754adb",
         "sha256": "391deb269db4843dae1f7b0bb1e6c1bbc64afd019987bac43b03b3e3747be7fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93c05776d2334e9472e125de43bb8c61d436f50294e34acaf4b40b2a4b3beceb"
     }
   }
