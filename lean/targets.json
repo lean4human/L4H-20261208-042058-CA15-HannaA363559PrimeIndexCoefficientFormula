@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-042058-CA15-HannaA363559PrimeIndexCoefficientFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $c=3$, define $a(m)=[x^m]A(x)$ for $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$, where\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(c+x^j)^{2j}\n$$\nis interpreted coefficientwise over $\\mathbb C[[x]]$. For $j\\geq 0$ use the polynomial summand as written. For $j=-k$, $k\\geq 1$, use\n$$\nx^{2k^2-k}\\big((1+cx^k)^{2k}\\big)^{-1}.\n$$\nThe denominator has constant coefficient $1$, so its inverse is a formal power series. At degree $m$ sum the coefficients of the terms $0\\leq j\\leq m$ and $1\\leq k\\leq m$, since each other summand has order greater than $m$.\n\nProve that for every prime $p>3$,\n$$\na(p)=p\\,3^{p-1}+9^p.\n$$",
+          "title": "Hanna's A363559 prime-index coefficient formula",
+          "value": "At prime degrees greater than three, the bilateral generating function has two surviving contributions. The formula gives each of those coefficients directly."
+        },
+        "zh": {
+          "statement": "取 $c=3$。对每个 $m\\in\\mathbb N=\\{0,1,2,\\ldots\\}$，定义 $a(m)=[x^m]A(x)$，其中双边和\n$$\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(c+x^j)^{2j}\n$$\n在 $\\mathbb C[[x]]$ 上逐系数解释。当 $j\\geq 0$ 时，使用原式的多项式项。当 $j=-k$ 且 $k\\geq 1$ 时，使用\n$$\nx^{2k^2-k}\\big((1+cx^k)^{2k}\\big)^{-1}.\n$$\n分母的常数项为 $1$，故其逆是形式幂级数。求 $m$ 次系数时，只需累加 $0\\leq j\\leq m$ 和 $1\\leq k\\leq m$ 的相应系数，其余各项的最低次数均大于 $m$。\n\n证明对每个质数 $p>3$，有\n$$\na(p)=p\\,3^{p-1}+9^p.\n$$",
+          "title": "Hanna 的 OEIS A363559 质数下标系数公式",
+          "value": "在大于三的质数次数，双边生成函数只有两项对系数有非零贡献。该公式给出了这些系数的直接求值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A363559 NAME (%N), OFFSET (%O), and the final FORMULA (%F) line “a(p) = p*3^(p-1) + 9^p for primes p > 3 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A363559. TrureTuring issue #18662 records the two-divisor written proof. TrureTuring’s registered Lean proof is D5.S1.Recurrence.HannaBilateral.OeisA363559Prime.result at commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "revision": "29a612f6494fb10b845a95092b4df98cbf754adb",
+        "sha256": "391deb269db4843dae1f7b0bb1e6c1bbc64afd019987bac43b03b3e3747be7fd"
+      },
+      "state": "preparing",
+      "target_digest": "93c05776d2334e9472e125de43bb8c61d436f50294e34acaf4b40b2a4b3beceb"
+    }
+  }
 }
