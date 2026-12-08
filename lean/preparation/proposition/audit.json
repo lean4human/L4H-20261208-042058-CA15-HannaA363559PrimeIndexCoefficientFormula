@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The offset starts at 0, where the j=0 summand gives a(0)=1.",
+      "clause": "coefficient-and-domain",
+      "conclusion": "The function a363559Coeff maps each natural degree to its complex coefficient.",
+      "definitions": "Take the coefficient of x^m, with fixed c=3 embedded in the complex coefficient field.",
+      "dependencies": "OEIS %O is 0,2. The %F introductory line represents A(x) as a series beginning at degree 0.",
+      "hypotheses": "The coefficient degree is natural. The generating function is interpreted formally over ℂ.",
+      "nonvacuity": "All natural degrees exist and the positive and negative finite sums define a value for each degree.",
+      "quantifiers": "Every natural coefficient degree m, beginning at 0.",
+      "scope_and_credit": "Hanna's %N and %F (1.a) fix c=3. The complex formal coefficient convention is explicit in TrureTuring issue #18662.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the term is 1. At j=m the constant part of the powered factor supplies the coefficient.",
+      "clause": "bilateral-polynomial-part",
+      "conclusion": "Lean's polynomial term is x^j(3+x^j)^(2j) at every nonnegative j.",
+      "definitions": "C embeds the complex coefficient 3 and X is the formal indeterminate. The exponent 2*j is the OEIS exponent.",
+      "dependencies": "Mathlib PowerSeries.coeff, X and C provide extraction and ring operations.",
+      "hypotheses": "The polynomial expression applies at nonnegative j.",
+      "nonvacuity": "j=0 and j=m occur in the positive summation range.",
+      "quantifiers": "The original j ranges over all integers. This term records the j≥0 component at any degree m.",
+      "scope_and_credit": "This follows the plus-sign form in Hanna's %N and %F (1.a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the term starts in degree 1. k=0 is handled by the polynomial term.",
+      "clause": "negative-index-part",
+      "conclusion": "The formal inverse exists, and 2k²−k≥k≥1 makes the resulting term a power series.",
+      "definitions": "Factor x^(−k) from 3+x^(−k) before raising to −2k. Multiplying by x^(−k) gives x^(2k²−k) times the inverse of (1+3x^k)^(2k).",
+      "dependencies": "Mathlib formal power series inverse agrees with multiplicative inversion of a series with constant term 1.",
+      "hypotheses": "For k≥1 the powered denominator has constant term 1, a unit in ℂ.",
+      "nonvacuity": "The k=1 term has coefficient 1 at degree 1.",
+      "quantifiers": "All negative integer j are represented uniquely as −k with k≥1.",
+      "scope_and_credit": "The algebraic rewrite derives from Hanna's bilateral summand and is recorded in #18662.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m=0 the negative portion is empty and the polynomial portion consists of j=0.",
+      "clause": "coefficientwise-truncation",
+      "conclusion": "All omitted summands have zero degree-m coefficient, so the two finite sums give the full bilateral coefficient.",
+      "definitions": "Finset.range (m + 1) includes 0 through m. Finset.Icc 1 m includes both endpoints whenever m≥1.",
+      "dependencies": "The bound comes from multiplication by a monomial and the nonnegative support of formal power series.",
+      "hypotheses": "The positive term has order at least j. The negative term has order at least 2k²−k≥k.",
+      "nonvacuity": "At m=1 both positive j=1 and negative k=1 contribute.",
+      "quantifiers": "At each m≥0 the polynomial portion uses every j from 0 through m and the negative portion uses every k from 1 through m.",
+      "scope_and_credit": "The truncation is a direct formal interpretation of OEIS %N and of the convention in #18662.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted prime is 5. At p=3 the coefficient 757 differs from the right side 756.",
+      "clause": "prime-index-formula",
+      "conclusion": "The Lean equality is the exact original formula for the full prime range.",
+      "definitions": "The cast p : ℂ preserves the integer multiplier, and the powers have natural exponents.",
+      "dependencies": "The only positive divisors are 1 and p. The terms j=p and k=1 give 9^p and p·3^(p−1).",
+      "hypotheses": "Primality and a strict lower bound at 3 are exactly the last %F line's restrictions.",
+      "nonvacuity": "For p=5 the two contributions are 405 and 59049, totaling the OEIS value 59454.",
+      "quantifiers": "Every natural p with Nat.Prime p and 3 < p.",
+      "scope_and_credit": "Paul D. Hanna posed this conjecture on 2023-08-01. TrureTuring's orchestrator supplied the written proof in issue #18662 and TrureTuring registered the corresponding complete Lean theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8d77eb6b910d7ba6b980f6796bbb2c773c6b8513aaf41a00af5b4fd111a693f",
+  "repository": "lean4human/L4H-20261208-042058-CA15-HannaA363559PrimeIndexCoefficientFormula",
+  "reviewer_operation": "site-review-XySwr23CnE7EhQr04MagrOIX3cNquWFpP23GgbsDCLg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Compare the frozen README and Lean target with the fixed OEIS NAME, OFFSET and final FORMULA line. The clauses cover the coefficient domain, parameter, bilateral decomposition, exact finite coefficient extraction, and the full prime equality. The separate power-of-two conjecture uses a different index family and has its own catalog record. Revision 2 fixes the original attribution and #18662 and Blueprint Theorem 1.2 identify the subsequent proofs.",
+  "source_digest": "391deb269db4843dae1f7b0bb1e6c1bbc64afd019987bac43b03b3e3747be7fd",
+  "target_id": "proposition"
+}
